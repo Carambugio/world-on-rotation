@@ -132,7 +132,7 @@ function wort_place_url( $city ) {
 }
 
 /** Player: Mixcloud, Spotify, or the demo mix while the real link is missing. */
-function wort_player( $p ) {
+function wort_player_raw( $p ) {
 	$allow = 'encrypted-media; fullscreen; autoplay; idle-detection; speaker-selection; web-share';
 	if ( $p['mixcloud'] ) {
 		return '<iframe class="mc" title="Mixcloud player" height="120" src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&amp;autoplay=1&amp;feed=' . rawurlencode( $p['mixcloud'] ) . '" frameborder="0" allow="' . $allow . '"></iframe>';
@@ -141,6 +141,13 @@ function wort_player( $p ) {
 		return '<iframe class="mc" title="Spotify player" height="352" src="' . esc_url( $p['spotify'] ) . '?utm_source=generator&amp;theme=0" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
 	}
 	return '<iframe class="mc" title="Mixcloud player" height="120" src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&amp;autoplay=1&amp;feed=' . rawurlencode( '/RhythmPassport/mixes-rhythm-passport-vol1-dj-ni-mo/' ) . '" frameborder="0" allow="' . $allow . '"></iframe><p class="note">Demo audio: Rhythm Passport Vol.1 by DJ Ni Mo stands in until this playlist\'s own Mixcloud or Spotify link is added.</p>';
+}
+
+/** The player waits behind a button until the visitor agrees to the player's cookies (remembered in their browser). */
+function wort_player( $p ) {
+	$html = wort_player_raw( $p );
+	$name = ( empty( $p['mixcloud'] ) && ! empty( $p['spotify'] ) ) ? 'Spotify' : 'Mixcloud';
+	return '<div class="player-gate" data-player="' . esc_attr( base64_encode( $html ) ) . '"><p>The music plays through ' . $name . ', whose player sets its own cookies. <a href="' . esc_url( home_url( '/cookies/' ) ) . '">About cookies</a></p><button class="btn primary" type="button">Load the player and play</button></div>';
 }
 
 function wort_card( $p, $sub ) {

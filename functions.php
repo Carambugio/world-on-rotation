@@ -40,6 +40,23 @@ function wort_no_optimize( $tag, $handle ) {
 }
 add_filter( 'script_loader_tag', 'wort_no_optimize', 10, 2 );
 
+/** Players behind a button: load them on a yes, and straight away once the visitor has said yes before. */
+function wort_player_gate_js() {
+	?>
+<script data-no-optimize="1" data-no-minify="1">
+(function(){
+  var K = "wor-players-ok", ok = function(){ try { return localStorage.getItem(K) === "1"; } catch(e){ return false; } };
+  function open(g){ var d = document.createElement("div"); d.innerHTML = decodeURIComponent(escape(atob(g.getAttribute("data-player")))); g.replaceWith.apply(g, Array.prototype.slice.call(d.childNodes)); }
+  document.querySelectorAll("[data-forget-players]").forEach(function(b){ b.addEventListener("click", function(){ try { localStorage.removeItem(K); } catch(e){} b.textContent = "Done: the players will ask again"; b.disabled = true; }); });
+  var gates = document.querySelectorAll(".player-gate[data-player]");
+  if(ok()) { gates.forEach(open); return; }
+  gates.forEach(function(g){ var b = g.querySelector("button"); if(b) b.addEventListener("click", function(){ try { localStorage.setItem(K, "1"); } catch(e){} document.querySelectorAll(".player-gate[data-player]").forEach(open); }); });
+})();
+</script>
+	<?php
+}
+add_action( 'wp_footer', 'wort_player_gate_js', 50 );
+
 /** The globe fills the screen: no admin bar on top of it. */
 function wort_admin_bar( $show ) {
 	return is_front_page() ? false : $show;

@@ -50,6 +50,10 @@ if ( current_user_can( 'edit_posts' ) ) {
 if ( 'cream' === $wort_design ) {
 	$wort_data['land'] = 'land-cream';
 }
+// Preview of the passport look: ?look=paper opens on a passport cover and prints the panels on passport paper.
+if ( isset( $_GET['look'] ) && 'paper' === sanitize_key( wp_unslash( $_GET['look'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+	$wort_data['paper'] = 1;
+}
 $wort_globe = $wort_design ? 'globe-passport' : 'globe';
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
@@ -68,6 +72,19 @@ $wort_globe = $wort_design ? 'globe-passport' : 'globe';
 <?php wp_head(); ?>
 </head>
 <body <?php body_class( 'wort-globe' ); ?>>
+<?php if ( ! empty( $wort_data['paper'] ) ) : ?>
+<div class="pp-cover" role="button" aria-label="Open the passport"><div class="pp-leaf"><div class="pp-front">
+      <span class="pp-top">Rhythm Passport</span>
+      <svg class="pp-emblem" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="60" cy="60" r="47" fill="none" stroke="currentColor" stroke-width=".8"/>
+        <ellipse cx="60" cy="60" rx="22" ry="47" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M13 60H107M19 37H101M19 83H101" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="60" cy="60" r="9" fill="currentColor"/><circle cx="60" cy="60" r="2.5" fill="#5e1a1f"/></svg>
+      <strong class="pp-title">World on Rotation</strong>
+      <span class="pp-sub">Passport</span>
+      <span class="pp-chip" aria-hidden="true"></span>
+    </div><div class="pp-back"></div></div>
+    <button class="pp-open" type="button">Open</button></div>
+<script>setTimeout(function(){ var c = document.querySelector(".pp-cover"); if(c && !c.classList.contains("opening")){ c.classList.add("opening"); setTimeout(function(){ c.remove(); }, 1500); } }, 8000);</script>
+<?php endif; ?>
 <?php wp_body_open(); ?>
 <?php
 // The globe markup is static HTML from the theme folder.

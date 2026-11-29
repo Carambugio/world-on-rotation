@@ -588,3 +588,61 @@ h3.sec{margin:0 0 12px;font-family:var(--f-display);font-stretch:85%;font-weight
 .bar-consent{margin:8px 2px 0;font-size:12px;line-height:1.45;color:var(--muted)}
 .bar-consent b{color:var(--ink);font-weight:600}
 .bar-consent a{color:var(--accent)}
+
+/* ===== Preview: the passport look (?look=paper) ===== */
+/* 1. The cover: deep red, gold blocking, opens like a book */
+.pp-cover{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 100%),#140c0e;perspective:1800px;cursor:pointer}
+.pp-leaf{position:relative;width:min(340px,74vw);aspect-ratio:88/125;transform-style:preserve-3d;transform-origin:0 50%;transition:transform 1.25s cubic-bezier(.6,.05,.3,1)}
+.pp-front,.pp-back{position:absolute;inset:0;border-radius:6px 14px 14px 6px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pp-front{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12% 10% 14%;color:#d9b469;
+  background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.08),rgba(255,255,255,0) 60%),repeating-linear-gradient(35deg,rgba(0,0,0,.05) 0 2px,rgba(255,255,255,.02) 2px 4px),#5e1a1f;
+  box-shadow:inset 6px 0 10px -4px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.4),0 30px 60px -20px rgba(0,0,0,.8)}
+.pp-back{transform:rotateY(180deg);background:#efe7d5}
+.pp-top,.pp-sub{font:600 clamp(10px,2.6vw,13px)/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.32em;text-transform:uppercase}
+.pp-emblem{width:44%;color:#d9b469}
+.pp-title{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:clamp(22px,6vw,32px);line-height:1.05;text-align:center;letter-spacing:.06em;text-transform:uppercase}
+.pp-chip{width:34px;height:22px;border:1.5px solid #d9b469;border-radius:4px;opacity:.85;background:linear-gradient(90deg,transparent 45%,#d9b469 45% 55%,transparent 55%),linear-gradient(transparent 45%,#d9b469 45% 55%,transparent 55%)}
+.pp-open{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:none;border:1px solid rgba(217,180,105,.5);color:#d9b469;border-radius:999px;padding:7px 18px;font:600 11px/1 "IBM Plex Mono",monospace;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.pp-cover.opening .pp-leaf{transform:rotateY(-160deg)}
+.pp-cover.opening{animation:pp-fade 1.5s ease-in forwards}
+.pp-cover.opening .pp-open{opacity:0}
+@keyframes pp-fade{0%,55%{background-color:#140c0e;opacity:1}100%{opacity:0}}
+
+/* 2. Passport paper: cream sheet, fine security-print lines, ink type, red accent */
+.paper-ui :is(.brand,.panel,.zoom,.proto,.hint,.now,.results,.profile,.bar,.feature,.deps){
+  --ink:#1f2633; --muted:#5f5a50; --line:rgba(31,38,51,.2); --panel:#f2ead8; --chip:rgba(31,38,51,.06); --chip-dark:rgba(31,38,51,.16);
+  --accent:#9e2b2b; --accent-ink:#f8f2e4; --hi:rgba(158,43,43,.1); --paper:#f8f2e4; color:var(--ink)}
+.paper-ui :is(.brand,.panel,.zoom,.proto,.hint,.now,.bar,.results,.profile,.deps){
+  background-color:#f2ead8;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='80'%3E%3Cg fill='none' stroke='%232f5d63' stroke-opacity='.11' stroke-width='.6'%3E%3Cpath d='M0 40 Q30 10 60 40 T120 40 T180 40 T240 40'/%3E%3Cpath d='M0 46 Q30 16 60 46 T120 46 T180 46 T240 46'/%3E%3Cpath d='M0 34 Q30 4 60 34 T120 34 T180 34 T240 34'/%3E%3Cpath d='M0 40 Q30 70 60 40 T120 40 T180 40 T240 40' stroke='%239e2b2b' stroke-opacity='.08'/%3E%3C/g%3E%3C/svg%3E");
+  border:1px solid rgba(31,38,51,.28);border-radius:6px;-webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 16px 34px -14px rgba(0,0,0,.7)}
+.paper-ui .brand{border-radius:6px;outline:1px solid rgba(31,38,51,.22);outline-offset:-6px}
+.paper-ui .brand h1{font-family:"Fraunces",Georgia,serif;letter-spacing:.01em}
+.paper-ui .brand h1 + *{color:var(--accent)}
+.paper-ui .search input{background:#f8f2e4;border:1px solid rgba(31,38,51,.3);color:var(--ink);border-radius:4px}
+.paper-ui .search input::placeholder{color:#7a7469}
+.paper-ui .btn{background:#f8f2e4;border:1px solid rgba(31,38,51,.35);color:var(--ink);border-radius:4px}
+.paper-ui .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.paper-ui .hint,.paper-ui .proto{border-radius:4px}
+.paper-ui .zoom button{color:var(--ink)}
+.paper-ui .results{background-color:#f8f2e4}
+/* the boarding pass is a paper ticket; the stub's punched holes show the night behind */
+.paper-ui .pass-stub{border-left:2px dashed rgba(31,38,51,.3)}
+.paper-ui .pass-head span:first-child,.paper-ui .pass-fields small{color:var(--accent)}
+/* the arrivals board: paper frame, the split-flap tiles stay dark like a real board */
+.paper-ui .deps{color:var(--ink)}
+.paper-ui .deps-head{color:var(--accent)}
+.paper-ui .deps-clock,.paper-ui .deps-fold small,.paper-ui .dep-mix small,.paper-ui .dep-len,.paper-ui .deps-foot{color:var(--muted)}
+.paper-ui .dep-mix small em{color:var(--accent)}
+.paper-ui .deps-list,.paper-ui .deps-foot,.paper-ui .dep-row{border-color:rgba(31,38,51,.14)}
+.paper-ui .dep-row:hover{background:rgba(158,43,43,.07)}
+.paper-ui .deps-x,.paper-ui .deps-foot button{border-color:rgba(31,38,51,.3);color:var(--ink)}
+.paper-ui .dep-st{background:var(--accent);color:#f8f2e4}
+.paper-ui .dep-code b{color:#f0b45e}
+.paper-ui .brand-nav a{color:var(--ink)}
+.paper-ui .brand-nav a:hover{color:var(--accent)}
+.paper-ui .motto{color:var(--muted);border-top-color:rgba(31,38,51,.16)}
+.paper-ui .visa-top{color:var(--accent)}
+.paper-ui .brand-tools .btn span,.paper-ui #pcount{color:var(--accent)}
+.paper-ui #my-pass-n{color:var(--accent)}

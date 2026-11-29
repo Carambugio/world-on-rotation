@@ -1290,6 +1290,17 @@ function windingLine(a, b){
   return pts;
 }
 let BASEPATHS = [], ROUTEPATHS = [];
+/* Preview (?look=paper): the site opens on a passport cover, and every panel is printed on passport paper */
+if(WOR.paper){
+  document.documentElement.classList.add("paper-ui");
+  const cv = document.querySelector(".pp-cover"); if(cv){
+  const open = () => { if(cv.classList.contains("opening")) return; cv.classList.add("opening"); setTimeout(() => cv.remove(), 1500); };
+  // the cover is printed with the page, so it shows at once and stands in for the loading screen
+  cv.addEventListener("click", open);
+  const go = () => setTimeout(open, reduce ? 300 : 1800);
+  go();   // the globe script runs once the globe is ready, so open shortly after
+  }
+}
 let TRIPPATHS = [];
 /* Preview: faint latitude and longitude lines every 15 degrees, like an old printed map. Add ?grid to the address to see them. */
 if(/[?&]grid\b/.test(location.search)){

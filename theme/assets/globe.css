@@ -581,3 +581,8 @@ h3.sec{margin:0 0 12px;font-family:var(--f-display);font-stretch:85%;font-weight
 .deps-foot button:hover:not(:disabled){background:rgba(240,180,94,.12)}
 .deps-foot button:disabled{opacity:.3;cursor:default}
 .deps.folded .deps-foot{display:none}
+
+/* Asking before the players load */
+.bar-consent{margin:8px 2px 0;font-size:12px;line-height:1.45;color:var(--muted)}
+.bar-consent b{color:var(--ink);font-weight:600}
+.bar-consent a{color:var(--accent)}

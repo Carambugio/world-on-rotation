@@ -30,6 +30,9 @@ add_shortcode( 'wor_contact', function () {
 add_shortcode( 'wor_legal_name', function () {
 	return esc_html( get_option( 'wor_legal_name', 'Rhythm Passport' ) ?: 'Rhythm Passport' );
 } );
+add_shortcode( 'wor_forget_players', function () {
+	return '<button class="btn" type="button" data-forget-players>Ask me again before loading the players</button>';
+} );
 add_shortcode( 'wor_updated', function () {
 	return esc_html( get_option( 'wor_pages_updated', '22 November 2026' ) );
 } );
@@ -61,7 +64,7 @@ function wor_create_pages() {
 	$previous = array(
 		'about'          => array( 'cf2577b6d6cb4a4790d38eacf11f775e', 'f4d6d6999692ba725ce8ede38571e614', '343e23efd72ad51a3b3613a3ad499768', '30af00ecc004352a0360cd0f265e9ce7', '84e510fc2dd252dfd3775a8c749fd6f4', 'ee836eb530a1c7fa1dcce6c5d26806f8', '0de069c93950992ec6ca904db2fed076' ),
 		'privacy-policy' => array( '77ccbe770afff0fb97306239826f3a81', '13fabfd85a7d7afcc1014971ad7c19c3', '018c5da2495cbe0f58d6c74fc601c2f2' ),
-		'cookies'        => array( 'd97b0c56393eb8f6408d335c50e50f5f' ),
+		'cookies'        => array( 'd97b0c56393eb8f6408d335c50e50f5f', '9088b5ffbe206d0cf56954b75193c260' ),
 		'submit'         => array(),
 	);
 	foreach ( $pages as $slug => $title ) {

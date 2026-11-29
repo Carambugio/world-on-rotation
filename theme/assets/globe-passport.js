@@ -1422,7 +1422,22 @@ function boardingPass(p){
   $("#bar-show").textContent = "Board ▶"; $("#bar-show").classList.add("primary");
   requestAnimationFrame(() => { app.style.setProperty("--barh", bar.offsetHeight + "px"); });
 }
+/* The players (Mixcloud, Spotify) set their own cookies, so they load only once the visitor has said yes.
+   The yes is remembered in this browser; the Cookies page has a button to take it back. */
+const PLAYERS_KEY = "wor-players-ok";
+const playersOk = () => { try { return localStorage.getItem(PLAYERS_KEY) === "1"; } catch(e){ return false; } };
+let ASKING = null;
 function playMix(p){
+  if(!playersOk()){
+    ASKING = p; BOARDING = null; fillPass(p);
+    const bar = $("#bar"); bar.classList.add("boarding", "asking"); bar.hidden = false; app.classList.add("has-bar");
+    $(".bar-consent").hidden = false; $("#bar-show").textContent = "OK, board ▶"; $("#bar-show").classList.add("primary");
+    requestAnimationFrame(() => { app.style.setProperty("--barh", bar.offsetHeight + "px"); });
+    return;
+  }
+  playMixNow(p);
+}
+function playMixNow(p){
   const to = CITIES.find(x => x.city === p.city);
   const from = (TRAIL && TRAIL !== to) ? TRAIL : current ? CITIES.find(x => x.city === current.city) : (CITIES.find(x => x.city === "London") || null);
   if(to) TRAIL = to;
@@ -1446,6 +1461,9 @@ function playMix(p){
   d.armTarget = rNeedle(Math.max(0.15, rRing(p.lat)/RU));
 }
 $("#bar-show").onclick = () => {
+  if(ASKING){ const p = ASKING; ASKING = null; try { localStorage.setItem(PLAYERS_KEY, "1"); } catch(e){}
+    $(".bar-consent").hidden = true; $("#bar").classList.remove("asking"); $("#bar-show").textContent = "Show on globe"; $("#bar-show").classList.remove("primary");
+    playMixNow(p); const b = $("#playThis"); if(b) b.textContent = "Playing now"; return; }
   if(BOARDING && !current){ const p = BOARDING; BOARDING = null; $("#bar-show").textContent = "Show on globe"; $("#bar-show").classList.remove("primary"); playMix(p); const b = $("#playThis"); if(b) b.textContent = "Playing now"; return; }
   if(!current) return;
   if(introOn) enterGlobe(DECKS.find(x => x.side === (current.lat >= 0 ? "A" : "B")));

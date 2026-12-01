@@ -1485,7 +1485,7 @@ function visitorCity(){
   return {name, code: code3(name) || "HOM"};
 }
 /* On arrival, with nothing asked for in the address: an arrivals board of the latest mixes, newest first, with the day
-   each one landed and its flight time. The globe turns slowly to the newest. Tapping a row gives its boarding pass. */
+   each one landed and its flight time. Tapping a row gives its boarding pass. */
 function featureOnArrival(){
   if(location.hash || introOn || isOpen() || current) return;
   const list = [...PLAYLISTS].sort((a, b) => (b.added || "").localeCompare(a.added || "") || a.title.localeCompare(b.title)).slice(0, 12); if(!list.length) return;
@@ -1533,12 +1533,7 @@ function featureOnArrival(){
   gv.addEventListener("pointerdown", explore, {passive: true}); gv.addEventListener("wheel", explore, {passive: true});
   board.querySelector(".deps-x").onclick = () => { gone(); if(hv && !current) h.hidden = false; };
   board.querySelectorAll(".dep-row").forEach(r => r.onclick = () => { const p = byId(r.dataset.id); openCity(p.city, p.id); boardingPass(p); });
-  const p = list[0];
-  if(!reduce){
-    lastInteract = performance.now() + 7000;   // hold the idle spin while the globe turns
-    const pov = world.pointOfView();
-    world.pointOfView({lat: Math.max(-50, Math.min(55, p.lat)) * 0.7, lng: p.lon, altitude: Math.max(1.5, Math.min(pov.altitude, 2.1))}, 6500);
-  }
+  // the globe is left to the visitor: no automatic turn on arrival
   // the board steps aside once the visitor boards a flight
   const watch = setInterval(() => { if(current){ gone(); clearInterval(watch); } }, 500);
 }

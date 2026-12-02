@@ -100,12 +100,12 @@ echo strtr( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	)
 );
 ?>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
-<script data-no-optimize="1" data-no-minify="1" data-cfasync="false" src="<?php echo esc_url( $wort_uri . '/assets/geo.js?ver=' . $wort_ver ); ?>"></script>
-<script data-no-optimize="1" data-no-minify="1" data-cfasync="false">window.WOR = <?php echo wp_json_encode( $wort_data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ); ?>;</script>
-<script data-no-optimize="1" data-no-minify="1" data-cfasync="false" src="<?php echo esc_url( $wort_uri . '/assets/stamps.js?ver=' . $wort_ver ); ?>"></script>
-<script data-no-optimize="1" data-no-minify="1" data-cfasync="false" src="<?php echo esc_url( $wort_uri . '/assets/' . $wort_globe . '.js?ver=' . $wort_ver ); ?>"></script>
+<script data-no-optimize="1" data-no-defer="1" data-no-minify="1" data-cfasync="false" src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script data-no-optimize="1" data-no-defer="1" data-no-minify="1" data-cfasync="false" src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
+<script data-no-optimize="1" data-no-defer="1" data-no-minify="1" data-cfasync="false" src="<?php echo esc_url( $wort_uri . '/assets/geo.js?ver=' . $wort_ver ); ?>"></script>
+<script data-no-optimize="1" data-no-defer="1" data-no-minify="1" data-cfasync="false">window.WOR = <?php echo wp_json_encode( $wort_data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ); ?>;</script>
+<script data-no-optimize="1" data-no-defer="1" data-no-minify="1" data-cfasync="false" src="<?php echo esc_url( $wort_uri . '/assets/stamps.js?ver=' . $wort_ver ); ?>"></script>
+<script data-no-optimize="1" data-no-defer="1" data-no-minify="1" data-cfasync="false" src="<?php echo esc_url( $wort_uri . '/assets/' . $wort_globe . '.js?ver=' . $wort_ver ); ?>"></script>
 <?php if ( 'passport' !== $wort_design ) : ?>
 <a href="<?php echo esc_url( home_url( '/' ) . ( current_user_can( 'edit_posts' ) ? '?design=passport' : '' ) ); ?>" style="position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:99;padding:6px 12px;border-radius:999px;background:#a3302b;color:#fff;font:600 12px/1.2 'IBM Plex Mono',monospace;letter-spacing:.04em;text-decoration:none"><?php echo 'cream' === $wort_design ? 'Cream version' : 'Earlier design'; ?> · back to the new one</a>
 <?php endif; ?>

@@ -73,7 +73,7 @@ function wor_create_pages() {
 		'privacy-policy' => 'Privacy policy',
 		'cookies'        => 'Cookies',
 		'submit'         => 'Submit a mix',
-		'contact'        => 'Contact',
+		'contact'        => 'Contacts',
 	);
 	// Fingerprints of earlier bundled versions of each page.
 	$previous = array(
@@ -93,6 +93,10 @@ function wor_create_pages() {
 		if ( ! $page ) {
 			$id = wp_insert_post( array( 'post_type' => 'page', 'post_title' => $title, 'post_name' => $slug, 'post_content' => $text, 'post_status' => 'publish' ) );
 		} else {
+			// The contact page was first published as "Contact"; it is now "Contacts".
+			if ( 'contact' === $slug && 'Contact' === $page->post_title ) {
+				wp_update_post( array( 'ID' => $page->ID, 'post_title' => $title ) );
+			}
 			$now   = wor_page_fingerprint( $page->post_content );
 			$known = array_merge( $previous[ $slug ], array( get_post_meta( $page->ID, '_wor_page_saved', true ) ) );
 			// The very first About text, as saved by the first import, still unedited.

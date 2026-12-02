@@ -7,7 +7,7 @@ while ( have_posts() ) :
 	the_post();
 	?>
 <div class="intro-block page-body">
-	<p class="eyebrow"><?php the_title(); ?></p>
+	<p class="eyebrow"><?php echo is_page( 'contact' ) ? 'Contact · Departures hall' : esc_html( get_the_title() ); ?></p>
 	<h1><?php echo is_page( 'about' ) ? esc_html( get_bloginfo( 'name' ) ) : esc_html( get_the_title() ); ?></h1>
 	<?php the_content(); ?>
 	<?php if ( is_page( 'about' ) ) : ?>

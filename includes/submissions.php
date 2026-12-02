@@ -442,7 +442,7 @@ function wor_handle_submit() {
 	set_transient( $ipkey, $count + 1, HOUR_IN_SECONDS );
 
 	// Tell the editor.
-	$to   = get_option( 'wor_contact_email' ) ?: get_option( 'admin_email' );
+	$to   = get_option( 'wor_bagdrop_email' ) ?: ( get_option( 'wor_contact_email' ) ?: get_option( 'admin_email' ) );
 	$body = sprintf( "%s has sent a mix for World on Rotation.\n\nMix: %s\n%s\nPlace: %s%s\n\n%s\n%s\n",
 		get_the_title( $selector_id ), $title,
 		$on_mc ? 'On their Mixcloud: ' . $audio : "Audio file: $audio\n(Download it soon: transfer links expire.)", $place . ( $no_place ? ' (no place given, so where the selector is based)' : '' ), $place_id ? '' : ' (new place: add it under Places, then pick it on the mix)',

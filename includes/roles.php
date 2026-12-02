@@ -63,6 +63,13 @@ function wor_maybe_upgrade() {
 			update_option( 'wor_guides_131', 1 );
 			update_option( 'wor_guides_132', 1 );
 		}
+		// 1.6.58: the two addresses, check-in for everything and bag drop for mixes, unless already set
+		if ( ! get_option( 'wor_contact_email' ) ) {
+			update_option( 'wor_contact_email', 'checkin@worldonrotation.com' );
+		}
+		if ( ! get_option( 'wor_bagdrop_email' ) ) {
+			update_option( 'wor_bagdrop_email', 'bagdrop@worldonrotation.com' );
+		}
 		// 1.6.28: a sample whole-country mix (highlife, Ghana). Added once; delete it like any other sample.
 		if ( get_option( 'wor_imported' ) && ! get_option( 'wor_sample_ghana' ) && function_exists( 'wor_insert' ) ) {
 			list( $gh ) = wor_insert( 'wor_place', 'Ghana', 'ghana', '', array(

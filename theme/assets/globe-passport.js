@@ -223,6 +223,7 @@ world.ringsData([]).ringLat("lat").ringLng("lon").ringAltitude(0.0028)
           t.anisotropy = aniso; t.needsUpdate = true; mat.map = t; mat.needsUpdate = true; old.dispose();
         }).catch(() => {});
       }
+      if(alt < 0.9 && window.landHalves) landHalves();
       if(!fine) return;
     };
     wantDetail(world.pointOfView().altitude);
@@ -231,21 +232,33 @@ world.ringsData([]).ringLat("lat").ringLng("lon").ringAltitude(0.0028)
     Promise.all([img(WOR.img + (WOR.land || "land-paper") + ".jpg" + IMGV), fetch(WOR.img + "land-mesh.bin" + IMGV).then(r => r.arrayBuffer()), fetch(WOR.img + "borders-50m.json" + IMGV).then(r => r.json())]).then(([pi, bin, lines]) => {
       const lt = new Tex(pi); if(mat.map.colorSpace) lt.colorSpace = mat.map.colorSpace; lt.anisotropy = aniso; lt.needsUpdate = true;
       const landMat = new mat.constructor({ color: 0xffffff, shininess: 0 }); if(landMat.specular) landMat.specular.set("#000000");
-      const landUni = { value: lt };
+      const landUni = { value: lt }, halfW = { value: lt }, halfE = { value: lt }, useHalves = { value: 0 };
+      /* Closer in: the land at twice the detail, as two 8192 x 8192 halves (west and east of Greenwich) */
+      let halvesAsked = false;
+      window.landHalves = (roomy && !(WOR.land && WOR.land !== "land-paper")) ? () => { if(halvesAsked) return; halvesAsked = true;
+        Promise.all(["w", "e"].map(h => img(WOR.img + "land-16k-" + h + ".jpg" + IMGV))).then(([iw, ie]) => {
+          const mk = i => { const t = new Tex(i); if(lt.colorSpace) t.colorSpace = lt.colorSpace; t.anisotropy = aniso; t.needsUpdate = true; return t; };
+          halfW.value = mk(iw); halfE.value = mk(ie); useHalves.value = 1;
+        }).catch(() => {}); } : null;
       window.landHD = roomy ? () => { window.landHD = null; img(WOR.img + (WOR.land || "land-paper") + "-hd.jpg" + IMGV).then(i => {
         const t = new Tex(i); if(lt.colorSpace) t.colorSpace = lt.colorSpace; t.anisotropy = aniso; t.needsUpdate = true; landUni.value = t; lt.dispose();
       }).catch(() => {}); } : null;
       if(hd && window.landHD) landHD();
       landMat.onBeforeCompile = sh => {
-        sh.uniforms.landTex = landUni;
+        sh.uniforms.landTex = landUni; sh.uniforms.landW = halfW; sh.uniforms.landE = halfE; sh.uniforms.useHalves = useHalves;
         sh.vertexShader = "varying vec3 vGeo;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n  vGeo = position;");
-        sh.fragmentShader = "uniform sampler2D landTex;\nvarying vec3 vGeo;\n" + sh.fragmentShader.replace("#include <map_fragment>", `
+        sh.fragmentShader = "uniform sampler2D landTex;\nuniform sampler2D landW;\nuniform sampler2D landE;\nuniform float useHalves;\nvarying vec3 vGeo;\n" + sh.fragmentShader.replace("#include <map_fragment>", `
   vec3 pn = normalize(vGeo);
   vec2 luv = vec2(atan(pn.x, pn.z) / 6.2831853 + 0.5, asin(clamp(pn.y, -1.0, 1.0)) / 3.1415927 + 0.5);
   vec2 luvB = vec2(fract(luv.x + 0.5), luv.y);
   vec2 dx = dFdx(luv), dy = dFdy(luv), dxB = dFdx(luvB), dyB = dFdy(luvB);
   if(abs(dx.x) + abs(dy.x) > abs(dxB.x) + abs(dyB.x)){ dx.x = dxB.x; dy.x = dyB.x; }
-  diffuseColor.rgb *= textureGrad(landTex, luv, dx, dy).rgb;`);
+  vec3 lc;
+  if(useHalves > 0.5){
+    if(luv.x < 0.5) lc = textureGrad(landW, vec2(luv.x * 2.0, luv.y), dx * vec2(2.0, 1.0), dy * vec2(2.0, 1.0)).rgb;
+    else lc = textureGrad(landE, vec2(luv.x * 2.0 - 1.0, luv.y), dx * vec2(2.0, 1.0), dy * vec2(2.0, 1.0)).rgb;
+  } else lc = textureGrad(landTex, luv, dx, dy).rgb;
+  diffuseColor.rgb *= lc;`);
       };
       landMat.customProgramCacheKey = () => "wor-land";
       // Borrow three.js classes from globe.gl through a throwaway shape, then build all land as one mesh and all lines as one object.

@@ -11,6 +11,8 @@ if ( is_post_type_archive( 'wor_place' ) || is_singular( 'wor_place' ) ) {
 	$wort_here = 'selectors';
 } elseif ( is_page( 'about' ) ) {
 	$wort_here = 'about';
+} elseif ( is_page( 'contact' ) ) {
+	$wort_here = 'contact';
 }
 $wort_nav = array(
 	''           => wort_t( 'nav_globe' ),
@@ -18,6 +20,7 @@ $wort_nav = array(
 	'countries'  => wort_t( 'nav_countries' ),
 	'selectors'  => wort_t( 'nav_selectors' ),
 	'about'      => wort_t( 'nav_about' ),
+	'contact'    => 'Contact',
 );
 ?><!doctype html>
 <html <?php language_attributes(); ?>>

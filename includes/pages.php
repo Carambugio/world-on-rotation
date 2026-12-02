@@ -13,9 +13,13 @@ defined( 'ABSPATH' ) || exit;
 /** Contact email and company name, under Settings → General. */
 function wor_contact_settings() {
 	register_setting( 'general', 'wor_contact_email', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_email', 'default' => '' ) );
+	register_setting( 'general', 'wor_bagdrop_email', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_email', 'default' => '' ) );
 	register_setting( 'general', 'wor_legal_name', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => 'Rhythm Passport' ) );
 	add_settings_field( 'wor_contact_email', 'World on Rotation contact email', function () {
 		printf( '<input type="email" class="regular-text" name="wor_contact_email" value="%s"><p class="description">Shown on the About, Privacy policy and Cookies pages.</p>', esc_attr( get_option( 'wor_contact_email', '' ) ) );
+	}, 'general' );
+	add_settings_field( 'wor_bagdrop_email', 'World on Rotation submissions email', function () {
+		printf( '<input type="email" class="regular-text" name="wor_bagdrop_email" value="%s"><p class="description">The bag drop on the Contact page, where anyone can send a mix. Submission alerts go here too.</p>', esc_attr( get_option( 'wor_bagdrop_email', '' ) ) );
 	}, 'general' );
 	add_settings_field( 'wor_legal_name', 'Company running the site', function () {
 		printf( '<input type="text" class="regular-text" name="wor_legal_name" value="%s"><p class="description">The registered company name, as it should appear on the Privacy policy.</p>', esc_attr( get_option( 'wor_legal_name', 'Rhythm Passport' ) ) );
@@ -26,6 +30,10 @@ add_action( 'admin_init', 'wor_contact_settings' );
 add_shortcode( 'wor_contact', function () {
 	$email = get_option( 'wor_contact_email', '' );
 	return $email ? '<a href="mailto:' . esc_attr( antispambot( $email ) ) . '">' . esc_html( antispambot( $email ) ) . '</a>' : 'the email address that will appear here shortly';
+} );
+add_shortcode( 'wor_bagdrop', function () {
+	$email = get_option( 'wor_bagdrop_email', '' ) ?: 'bagdrop@worldonrotation.com';
+	return '<a href="mailto:' . esc_attr( antispambot( $email ) ) . '">' . esc_html( antispambot( $email ) ) . '</a>';
 } );
 add_shortcode( 'wor_legal_name', function () {
 	return esc_html( get_option( 'wor_legal_name', 'Rhythm Passport' ) ?: 'Rhythm Passport' );
@@ -59,6 +67,7 @@ function wor_create_pages() {
 		'privacy-policy' => 'Privacy policy',
 		'cookies'        => 'Cookies',
 		'submit'         => 'Submit a mix',
+		'contact'        => 'Contact',
 	);
 	// Fingerprints of earlier bundled versions of each page.
 	$previous = array(
@@ -66,6 +75,7 @@ function wor_create_pages() {
 		'privacy-policy' => array( '77ccbe770afff0fb97306239826f3a81', '13fabfd85a7d7afcc1014971ad7c19c3', '018c5da2495cbe0f58d6c74fc601c2f2' ),
 		'cookies'        => array( 'd97b0c56393eb8f6408d335c50e50f5f', '9088b5ffbe206d0cf56954b75193c260' ),
 		'submit'         => array(),
+		'contact'        => array(),
 	);
 	foreach ( $pages as $slug => $title ) {
 		$text = wor_page_text( $slug );

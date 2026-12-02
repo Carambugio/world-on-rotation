@@ -31,6 +31,12 @@ add_shortcode( 'wor_contact', function () {
 	$email = get_option( 'wor_contact_email', '' );
 	return $email ? '<a href="mailto:' . esc_attr( antispambot( $email ) ) . '">' . esc_html( antispambot( $email ) ) . '</a>' : 'the email address that will appear here shortly';
 } );
+foreach ( array( 'lounge', 'customs', 'groundcrew' ) as $wor_desk ) {
+	add_shortcode( 'wor_' . $wor_desk, function () use ( $wor_desk ) {
+		$email = get_option( 'wor_' . $wor_desk . '_email', '' ) ?: $wor_desk . '@worldonrotation.com';
+		return '<a href="mailto:' . esc_attr( antispambot( $email ) ) . '">' . esc_html( antispambot( $email ) ) . '</a>';
+	} );
+}
 add_shortcode( 'wor_bagdrop', function () {
 	$email = get_option( 'wor_bagdrop_email', '' ) ?: 'bagdrop@worldonrotation.com';
 	return '<a href="mailto:' . esc_attr( antispambot( $email ) ) . '">' . esc_html( antispambot( $email ) ) . '</a>';
@@ -72,7 +78,7 @@ function wor_create_pages() {
 	// Fingerprints of earlier bundled versions of each page.
 	$previous = array(
 		'about'          => array( 'cf2577b6d6cb4a4790d38eacf11f775e', 'f4d6d6999692ba725ce8ede38571e614', '343e23efd72ad51a3b3613a3ad499768', '30af00ecc004352a0360cd0f265e9ce7', '84e510fc2dd252dfd3775a8c749fd6f4', 'ee836eb530a1c7fa1dcce6c5d26806f8', '0de069c93950992ec6ca904db2fed076' ),
-		'privacy-policy' => array( '77ccbe770afff0fb97306239826f3a81', '13fabfd85a7d7afcc1014971ad7c19c3', '018c5da2495cbe0f58d6c74fc601c2f2' ),
+		'privacy-policy' => array( '77ccbe770afff0fb97306239826f3a81', '13fabfd85a7d7afcc1014971ad7c19c3', '018c5da2495cbe0f58d6c74fc601c2f2', 'eba90222b52c953ea9689db33dc7d12c' ),
 		'cookies'        => array( 'd97b0c56393eb8f6408d335c50e50f5f', '9088b5ffbe206d0cf56954b75193c260' ),
 		'submit'         => array(),
 		'contact'        => array(),

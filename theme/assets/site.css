@@ -122,13 +122,25 @@ dd a{text-decoration-color:var(--accent);text-underline-offset:3px}
 .player-gate p{margin:0;flex:1 1 260px;font-size:14px;color:var(--muted)}
 .player-gate a{color:var(--accent)}
 
-/* Contact: two airport desks, each with its letter on a lit sign */
-.desks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:26px 0}
-.desk{display:flex;flex-direction:column;gap:10px;padding:18px 20px 20px;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;background:var(--panel);min-width:0}
+/* Contact: five desks, each under a hanging airport sign (black pictogram, yellow board, desk letter) */
+.desks{--sign:#f7c600;--sign-ink:#12100a;display:flex;flex-direction:column;gap:34px;margin:30px 0 26px}
+.desk{display:flex;flex-direction:column;gap:12px;min-width:0}
 .desk p{margin:0}
-.desk-head{display:flex;align-items:center;gap:12px;font-family:var(--f-mono);font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
-.desk-id{display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:var(--accent);color:var(--accent-ink);font-size:18px;letter-spacing:0}
-.desk-mail{font-family:var(--f-mono);font-size:clamp(14px,2.2vw,17px);overflow-wrap:anywhere}
-.desk-mail a{color:var(--accent);text-decoration:none}
+.sign{position:relative;display:flex;align-items:stretch;height:58px;background:var(--sign);color:var(--sign-ink);border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.sign::before,.sign::after{content:"";position:absolute;top:-16px;width:2px;height:16px;background:rgba(243,238,228,.28)}
+.sign::before{left:12%}.sign::after{right:12%}
+.sign-ico{position:relative;flex:0 0 58px;background:var(--sign-ink);border-radius:3px 0 0 3px}
+.sign-ico::after{content:"";position:absolute;inset:11px;background:var(--sign);-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.sign-name{flex:1;min-width:0;display:flex;align-items:center;padding:0 18px;font-family:var(--f-body);font-weight:700;font-size:clamp(19px,3vw,24px);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sign-id{display:grid;place-items:center;margin:9px 0;padding:0 11px;min-width:40px;border:2.5px solid var(--sign-ink);border-radius:4px;font-family:var(--f-body);font-weight:700;font-size:22px}
+.sign-arrow{display:grid;place-items:center;padding:0 18px 0 14px;font-family:var(--f-body);font-weight:700;font-size:30px;line-height:1}
+.ico-checkin{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='8' cy='4.5' r='2.5'/%3E%3Cpath d='M5 8.5h6v5H5z'/%3E%3Cpath d='M2 14h20v3H2zM4 17h3v4H4zM17 17h3v4h-3z'/%3E%3Cpath d='M14 9.5h6v4.5h-6zM15.5 8h3v1.5h-3z'/%3E%3C/svg%3E")}
+.ico-bagdrop{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 3h6v4h-2V5h-2v2H9z'/%3E%3Crect x='4' y='7' width='16' height='12' rx='2'/%3E%3Ccircle cx='7.5' cy='20.5' r='1.5'/%3E%3Ccircle cx='16.5' cy='20.5' r='1.5'/%3E%3C/svg%3E")}
+.ico-lounge{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 5h12a2 2 0 0 1 2 2v4h-1a3 3 0 0 0-3 3H8a3 3 0 0 0-3-3H4V7a2 2 0 0 1 2-2z'/%3E%3Cpath d='M2 12h3a2 2 0 0 1 2 2v1h10v-1a2 2 0 0 1 2-2h3v7h-3v2h-2v-2H7v2H5v-2H2z'/%3E%3C/svg%3E")}
+.ico-customs{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='5' r='3.2'/%3E%3Cpath d='M10 8h4v5h-4z'/%3E%3Cpath d='M5 13h14v4H5z'/%3E%3Cpath d='M4 19h16v2.5H4z'/%3E%3C/svg%3E")}
+.ico-crew{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='5' r='2.5'/%3E%3Cpath d='M9 8.5h6v7h-1V22h-4v-6.5H9z'/%3E%3Cpath d='M2.5 3.2l1.4-1.4 5.6 6.4-1.4 1.4zM21.5 3.2l-1.4-1.4-5.6 6.4 1.4 1.4z'/%3E%3C/svg%3E")}
+.desk-mail{font-family:var(--f-mono);font-size:clamp(15px,2.2vw,18px);overflow-wrap:anywhere;padding-left:2px}
+.desk-mail a{color:var(--sign);text-decoration:none}
 .desk-mail a:hover{text-decoration:underline}
-.desk p:last-child{color:var(--muted);font-size:14.5px;line-height:1.55}
+.desk p:last-child{color:var(--muted);font-size:15px;line-height:1.6;max-width:62ch;padding-left:2px}
+@media (max-width:460px){.sign{height:50px}.sign-ico{flex-basis:50px}.sign-ico::after{inset:9px}.sign-name{padding:0 12px}.sign-arrow{padding:0 12px 0 10px;font-size:24px}.sign-id{margin:8px 0;min-width:34px;font-size:18px;padding:0 8px}}

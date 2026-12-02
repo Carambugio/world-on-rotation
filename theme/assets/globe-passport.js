@@ -1306,15 +1306,6 @@ function windingLine(a, b){
 }
 let BASEPATHS = [], ROUTEPATHS = [];
 let TRIPPATHS = [];
-/* Preview: faint latitude and longitude lines every 15 degrees, like an old printed map. Add ?grid to the address to see them. */
-if(/[?&]grid\b/.test(location.search)){
-  BASEPATHS = d3.geoGraticule().step([15, 15]).extent([[-180, -75], [180, 75.001]]).lines().map(l => {
-    const c = l.coordinates, out = [];
-    for(let i = 1; i < c.length; i++){ const ip = d3.geoInterpolate(c[i - 1], c[i]), n = Math.max(1, Math.ceil(d3.geoDistance(c[i - 1], c[i]) * 180 / Math.PI / 2)); for(let k = i === 1 ? 0 : 1; k <= n; k++){ const q = ip(k / n); out.push([q[0], q[1], 0.0034]); } }
-    out.color = "rgba(160,142,108,0.5)"; out.stroke = 0.8; return out;
-  });
-  setTimeout(setPaths, 0);
-}
 function setPaths(){ world.pathsData(BASEPATHS.concat(TRIPPATHS, ROUTEPATHS)); }
 /* The visitor's own journey, kept in their browser: a dotted line from each place they boarded to the next */
 const TRIP_KEY = PASS_KEY + "-trip";

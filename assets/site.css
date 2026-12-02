@@ -122,8 +122,8 @@ dd a{text-decoration-color:var(--accent);text-underline-offset:3px}
 .player-gate p{margin:0;flex:1 1 260px;font-size:14px;color:var(--muted)}
 .player-gate a{color:var(--accent)}
 
-/* Contact: five desks, each under a hanging airport sign (black pictogram, yellow board, desk letter) */
-.desks{--sign:#f7c600;--sign-ink:#12100a;display:flex;flex-direction:column;gap:34px;margin:30px 0 26px}
+/* Contact: five desks, each under a hanging airport sign (dark pictogram, amber board in the site accent, desk letter) */
+.desks{--sign:var(--accent);--sign-ink:var(--accent-ink);display:flex;flex-direction:column;gap:34px;margin:30px 0 26px}
 .desk{display:flex;flex-direction:column;gap:12px;min-width:0}
 .desk p{margin:0}
 .sign{position:relative;display:flex;align-items:stretch;height:58px;background:var(--sign);color:var(--sign-ink);border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.35)}

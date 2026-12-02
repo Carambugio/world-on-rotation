@@ -20,7 +20,7 @@ $wort_nav = array(
 	'countries'  => wort_t( 'nav_countries' ),
 	'selectors'  => wort_t( 'nav_selectors' ),
 	'about'      => wort_t( 'nav_about' ),
-	'contact'    => 'Contact',
+	'contact'    => 'Contacts',
 );
 ?><!doctype html>
 <html <?php language_attributes(); ?>>

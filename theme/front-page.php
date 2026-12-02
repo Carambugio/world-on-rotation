@@ -95,6 +95,8 @@ echo strtr( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		'>Countries<'                                                  => '>' . $wort_e( 'nav_countries' ) . '<',
 		'>Selectors<'                                                  => '>' . $wort_e( 'nav_selectors' ) . '<',
 		'>About<'                                                      => '>' . $wort_e( 'nav_about' ) . '<',
+		'{YEAR}'                                                       => esc_html( wp_date( 'Y' ) ),
+		'{COMPANY}'                                                    => esc_html( get_option( 'wor_legal_name', '' ) ?: 'Rhythm Passport Ltd' ),
 	)
 );
 ?>

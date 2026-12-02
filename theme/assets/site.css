@@ -146,3 +146,18 @@ dd a{text-decoration-color:var(--accent);text-underline-offset:3px}
 .desk-mail a:hover{text-decoration:underline}
 .desk p:last-child{color:var(--muted);font-size:15px;line-height:1.6;max-width:62ch;padding-left:2px}
 @media (max-width:460px){.sign{height:50px}.sign-ico{flex-basis:50px}.sign-ico::after{inset:9px}.sign-name{padding:0 12px}.sign-arrow{padding:0 12px 0 10px;font-size:24px}.sign-id{margin:8px 0;min-width:34px;font-size:18px;padding:0 8px}}
+
+/* Privacy policy: at-a-glance boxes, numbered sections, contact box at the end */
+.pp-updated{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.page-body .pp-glance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:68ch;gap:12px;margin:26px 0 34px;padding:0;list-style:none}
+.page-body .pp-glance li{margin:0;padding:15px 16px 14px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:6px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.pp-glance strong{display:block;margin-bottom:5px;font-size:14.5px;color:var(--accent)}
+.pp-sec{padding-top:22px;margin-top:22px;border-top:1px solid var(--line)}
+.pp-sec h2{display:flex;align-items:baseline;gap:14px;margin:0 0 14px}
+.page-body .pp-sec p,.page-body .pp-sec ul{margin:0 0 12px}.page-body .pp-sec li{margin-bottom:6px}
+@media (max-width:520px){.page-body .pp-glance{grid-template-columns:1fr}}
+.pp-sec h2 span{flex:none;font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;color:var(--accent)}
+.pp-sec li::marker{color:var(--accent)}
+.page-body .pp-sec a,.page-body .pp-contact a{color:var(--accent)}
+.pp-contact{margin-top:34px;padding:18px 22px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px}
+.pp-contact p{margin:0}

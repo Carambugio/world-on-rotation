@@ -61,7 +61,9 @@ COUNTRY.forEach(k => { [k.lon, k.lat] = k.centroid; });
 
 /* ---------- Globe: satellite imagery in WebGL ---------- */
 const app = $("#app");
-let W = 0, H = 0, dpr = 1, T = null, dirty = false, lastInteract = 0;
+let W = 0, H = 0, dpr = 1, T = null, dirty = false, lastInteract = -1e9;   // spins straight away on arrival
+let userTouched = false;
+["pointerdown", "wheel", "keydown", "touchstart"].forEach(ev => addEventListener(ev, () => { userTouched = true; }, {passive: true, capture: true}));
 let activeCity = null, activeCountry = null, cueTarget = null;
 const player = { id:null, pos:0, playing:false };
 const byId = id => PLAYLISTS.find(p=>p.id===id);
@@ -401,7 +403,7 @@ d3.timer(() => {
   const now = performance.now(), dt = Math.min(0.05, (now-last)/1000); last = now;
   if(!W) return;
   if(introOn) introTick(dt);
-  ctl.autoRotate = !introOn && !reduce && !isOpen() && $("#profile").hidden && now - lastInteract > 4000;
+  ctl.autoRotate = !introOn && !reduce && !isOpen() && $("#profile").hidden && now - lastInteract > 4000 && !userTouched;   // spins only until the visitor first touches anything; after that the globe stays where they leave it
   if(!introOn && (tidyAcc += dt) > 0.12){ tidyAcc = 0; refreshLabels(); tidyLabels(); }
   if(player.playing){
     const p = byId(player.id); player.pos += dt;

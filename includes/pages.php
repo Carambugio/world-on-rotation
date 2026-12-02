@@ -48,7 +48,7 @@ add_shortcode( 'wor_forget_players', function () {
 	return '<button class="btn" type="button" data-forget-players>Ask me again before loading the players</button>';
 } );
 add_shortcode( 'wor_updated', function () {
-	return esc_html( get_option( 'wor_pages_updated', '22 November 2026' ) );
+	return esc_html( get_option( 'wor_pages_updated', '2 December 2026' ) );
 } );
 
 /** The text of a bundled page. */

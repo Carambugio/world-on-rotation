@@ -70,6 +70,10 @@ function wor_maybe_upgrade() {
 		if ( in_array( get_option( 'wor_legal_name', '' ), array( '', 'Rhythm Passport' ), true ) ) {
 			update_option( 'wor_legal_name', 'Rhythm Passport Ltd' );
 		}
+		// 1.6.70: privacy policy and cookies text changed on 2 December 2026
+		if ( in_array( get_option( 'wor_pages_updated', '' ), array( '', '22 November 2026' ), true ) ) {
+			update_option( 'wor_pages_updated', '2 December 2026' );
+		}
 		if ( ! get_option( 'wor_bagdrop_email' ) ) {
 			update_option( 'wor_bagdrop_email', 'bagdrop@worldonrotation.com' );
 		}

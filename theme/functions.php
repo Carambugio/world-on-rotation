@@ -113,7 +113,8 @@ function wort_meta_description() {
 	$desc = '';
 	if ( is_singular() ) {
 		$post = get_queried_object();
-		$desc = wp_trim_words( wp_strip_all_tags( $post->post_content ), 28, '...' );
+		$html = preg_match( '#<p class="lede">(.*?)</p>#s', $post->post_content, $m ) ? $m[1] : $post->post_content;   // the page's opening line when it has one
+		$desc = wp_trim_words( wp_strip_all_tags( do_shortcode( $html ) ), 28, '...' );
 	}
 	if ( $desc ) {
 		echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";

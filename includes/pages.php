@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 function wor_contact_settings() {
 	register_setting( 'general', 'wor_contact_email', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_email', 'default' => '' ) );
 	register_setting( 'general', 'wor_bagdrop_email', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_email', 'default' => '' ) );
-	register_setting( 'general', 'wor_legal_name', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => 'Rhythm Passport' ) );
+	register_setting( 'general', 'wor_legal_name', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => 'Rhythm Passport Ltd' ) );
 	add_settings_field( 'wor_contact_email', 'World on Rotation contact email', function () {
 		printf( '<input type="email" class="regular-text" name="wor_contact_email" value="%s"><p class="description">Shown on the About, Privacy policy and Cookies pages.</p>', esc_attr( get_option( 'wor_contact_email', '' ) ) );
 	}, 'general' );
@@ -22,7 +22,7 @@ function wor_contact_settings() {
 		printf( '<input type="email" class="regular-text" name="wor_bagdrop_email" value="%s"><p class="description">The bag drop on the Contact page, where anyone can send a mix. Submission alerts go here too.</p>', esc_attr( get_option( 'wor_bagdrop_email', '' ) ) );
 	}, 'general' );
 	add_settings_field( 'wor_legal_name', 'Company running the site', function () {
-		printf( '<input type="text" class="regular-text" name="wor_legal_name" value="%s"><p class="description">The registered company name, as it should appear on the Privacy policy.</p>', esc_attr( get_option( 'wor_legal_name', 'Rhythm Passport' ) ) );
+		printf( '<input type="text" class="regular-text" name="wor_legal_name" value="%s"><p class="description">The registered company name, as it should appear on the Privacy policy.</p>', esc_attr( get_option( 'wor_legal_name', 'Rhythm Passport Ltd' ) ) );
 	}, 'general' );
 }
 add_action( 'admin_init', 'wor_contact_settings' );
@@ -42,7 +42,7 @@ add_shortcode( 'wor_bagdrop', function () {
 	return '<a href="mailto:' . esc_attr( antispambot( $email ) ) . '">' . esc_html( antispambot( $email ) ) . '</a>';
 } );
 add_shortcode( 'wor_legal_name', function () {
-	return esc_html( get_option( 'wor_legal_name', 'Rhythm Passport' ) ?: 'Rhythm Passport' );
+	return esc_html( get_option( 'wor_legal_name', 'Rhythm Passport Ltd' ) ?: 'Rhythm Passport Ltd' );
 } );
 add_shortcode( 'wor_forget_players', function () {
 	return '<button class="btn" type="button" data-forget-players>Ask me again before loading the players</button>';

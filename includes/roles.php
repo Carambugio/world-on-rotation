@@ -67,6 +67,9 @@ function wor_maybe_upgrade() {
 		if ( ! get_option( 'wor_contact_email' ) ) {
 			update_option( 'wor_contact_email', 'checkin@worldonrotation.com' );
 		}
+		if ( in_array( get_option( 'wor_legal_name', '' ), array( '', 'Rhythm Passport' ), true ) ) {
+			update_option( 'wor_legal_name', 'Rhythm Passport Ltd' );
+		}
 		if ( ! get_option( 'wor_bagdrop_email' ) ) {
 			update_option( 'wor_bagdrop_email', 'bagdrop@worldonrotation.com' );
 		}
